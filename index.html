@@ -1,0 +1,277 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Oportunidades Petrobras 2027</title>
+<meta name="claude:search" content="Dashboard executivo com os contratos da Petrobras que encerram em 2027 e são de interesse da Comquality Engenharia. Mostra valor por setor, cronograma mensal de encerramentos, janelas de ação, maiores contratos e empresas atuais. Filtra por setor e lista todos os contratos.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>
+/* Layout: cabeçalho + faixa de KPIs + grade de gráficos (setor, mês) + janelas + top 10 + tabela */
+:root{
+  --grad-brand:linear-gradient(180deg,#00A2E4 0%,#0073BC 100%);
+  --grad-brand-deep:linear-gradient(135deg,#0073BC 0%,#00385F 100%);
+  --grad-gray:linear-gradient(180deg,#E0E0E0 0%,#B8B8B8 100%);
+  --bg:#eef3f8; --surface:#ffffff; --ink:#0a2238; --muted:#566a7d; --line:#d9e2ec; --accent:#0073BC; --soft:#e6eff7;
+  --s1:#00385F; --s2:#0073BC; --s3:#00A2E4; --s4:#B8B8B8;
+  --warn:#b45309; --warnbg:#fdf0dc;
+  --f-head:'Space Grotesk',system-ui,sans-serif; --f-body:'Inter',system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#09141f; --surface:#0f1f2e; --ink:#e6eef6; --muted:#9bb0c3; --line:#1f3347; --accent:#00A2E4; --soft:#15293b;
+  --s1:#7CCBF2; --s2:#00A2E4; --s3:#0A78C2; --s4:#9A9A9A; --warn:#f0b35a; --warnbg:#2f2614; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#09141f; --surface:#0f1f2e; --ink:#e6eef6; --muted:#9bb0c3; --line:#1f3347; --accent:#00A2E4; --soft:#15293b;
+  --s1:#7CCBF2; --s2:#00A2E4; --s3:#0A78C2; --s4:#9A9A9A; --warn:#f0b35a; --warnbg:#2f2614; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:14px;line-height:1.45;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:24px 48px}
+.wrap{max-width:1180px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+h1,h2{font-family:var(--f-head);margin:0;text-wrap:balance}
+h1{font-size:clamp(24px,4vw,34px);letter-spacing:-.01em}
+h2{font-size:15px;font-weight:600}
+.eyebrow{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.sub{color:var(--muted);margin:4px 0 0}
+.hero{position:relative;overflow:hidden;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:26px 20px 18px;
+  display:flex;flex-wrap:wrap;gap:16px 36px;align-items:center;justify-content:space-between}
+.hero::before{content:"";position:absolute;inset:0 0 auto 0;height:6px;background:var(--grad-brand-deep)}
+.logo{background:#fff;border-radius:8px;padding:6px 10px;display:inline-flex;box-shadow:0 0 0 1px var(--line)}
+.logo img{height:48px;width:auto;display:block}
+.ttl{min-width:0;text-align:right}
+@media(max-width:700px){.ttl{text-align:left}}
+.filters{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
+.chips{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.chip{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink);
+  border-radius:999px;padding:6px 12px;font:500 13px var(--f-body);cursor:pointer}
+.chip i{width:10px;height:10px;border-radius:3px;background:var(--c);display:inline-block}
+.chip[aria-pressed="false"]{opacity:.5}.chip[aria-pressed="false"] i{background:transparent;box-shadow:inset 0 0 0 2px var(--c)}
+.chip:focus-visible,.th:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px;min-width:0}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+.kpi{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px;min-width:0}
+.kpi .v{font:600 clamp(22px,3vw,28px) var(--f-head);letter-spacing:-.01em;margin-top:4px;font-variant-numeric:tabular-nums}
+.kpi .n{color:var(--muted);font-size:12px;margin-top:2px}
+.kpi.hi{background:var(--grad-brand-deep);border-color:transparent;color:#fff}
+.kpi.hi .eyebrow,.kpi.hi .n{color:#ffffffcc}
+.grid2{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:16px}
+@media(max-width:860px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.card h2{margin-bottom:2px}.card .hint{color:var(--muted);font-size:12px;margin:0 0 14px}
+.bars{display:flex;flex-direction:column;gap:12px}
+.bar-row{display:grid;grid-template-columns:minmax(0,1fr);gap:4px}
+.bar-top{display:flex;justify-content:space-between;gap:12px;font-size:13px}
+.bar-top b{font-weight:600}.bar-top span{color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.track{height:12px;background:var(--soft);border-radius:3px;position:relative}
+.fill{height:100%;background:var(--f,var(--c));border-radius:0 4px 4px 0;min-width:2px}
+.bar-row.off{opacity:.35}
+.top-row{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:10px;align-items:center;font-size:13px}
+.top-row .rk{color:var(--muted);font-variant-numeric:tabular-nums;font-size:12px}
+.top-row .nm{min-width:0}.top-row .nm div:first-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:500}
+.top-row .nm .track{margin-top:5px;height:8px}
+.top-row .vl{font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap}
+.win{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.w{border:1px solid var(--line);border-radius:8px;padding:14px;background:var(--surface);min-width:0}
+.w.now{border-color:var(--warn);background:var(--warnbg)}
+.w .tag{font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.w.now .tag{color:var(--warn)}
+.w .v{font:600 22px var(--f-head);margin:4px 0 2px;font-variant-numeric:tabular-nums}
+.w .d{font-size:12px;color:var(--muted)}
+.ins{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.ins li{padding-left:12px;border-left:3px solid var(--accent);font-size:13.5px}
+.ins b{font-weight:600}
+svg text{fill:var(--muted);font:11px var(--f-body)}
+svg .tot{fill:var(--ink);font-weight:600}
+#tip{position:fixed;z-index:20;pointer-events:none;background:var(--ink);color:var(--bg);border-radius:6px;padding:8px 10px;font-size:12px;max-width:260px;opacity:0;transition:opacity .08s}
+#tip b{font-weight:600}
+.tw{overflow-x:auto;margin:0 -4px}
+table{border-collapse:collapse;width:100%;min-width:760px;font-size:13px}
+th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:600;white-space:nowrap}
+.th{cursor:pointer;background:none;border:0;padding:0;font:inherit;color:inherit;text-transform:inherit;letter-spacing:inherit}
+td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:600}
+td.obj{max-width:420px;color:var(--muted);font-size:12.5px}
+.dot{display:inline-block;width:9px;height:9px;border-radius:3px;background:var(--c);margin-right:7px}
+.pill{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11.5px;font-weight:600;background:var(--soft);white-space:nowrap}
+.pill.p1{background:var(--warnbg);color:var(--warn)}
+footer{color:var(--muted);font-size:12px}
+@media(prefers-reduced-motion:reduce){#tip{transition:none}}
+</style>
+
+<div class="wrap">
+  <header class="hero">
+    <div class="logo"><img src="logo.png" width="700" height="128" alt="Comquality, soluções otimizadas de engenharia"></div>
+    <div class="ttl">
+      <div class="eyebrow">Inteligência comercial</div>
+      <h1>Oportunidades Petrobras 2027</h1>
+      <p class="sub">Contratos de interesse com encerramento em 2027. Base consolidada em 16/12/2026.</p>
+    </div>
+  </header>
+  <div class="filters"><span class="eyebrow">Filtrar por setor</span><div class="chips" id="chips" role="group" aria-label="Filtrar por setor"></div></div>
+
+  <section class="kpis" id="kpis"></section>
+
+  <section class="card">
+    <h2>Pontos de atenção</h2>
+    <p class="hint">Leitura rápida para a diretoria, atualizada conforme o filtro de setor.</p>
+    <ul class="ins" id="ins"></ul>
+  </section>
+
+  <div class="grid2">
+    <section class="card">
+      <h2>Valor previsto por setor</h2>
+      <p class="hint">Soma dos contratos que encerram em 2027.</p>
+      <div class="bars" id="sectors"></div>
+    </section>
+    <section class="card">
+      <h2>Encerramentos por mês</h2>
+      <p class="hint">Valor dos contratos (R$ milhões), empilhado por setor. Passe o mouse para ver os contratos.</p>
+      <svg id="months" viewBox="0 0 640 300" width="100%" role="img" aria-label="Valor de contratos que encerram por mês e setor"></svg>
+    </section>
+  </div>
+
+  <section class="card">
+    <h2>Janelas de ação</h2>
+    <p class="hint">Prazo até o encerramento, por trimestre de 2027. Quanto mais perto, mais cedo a proposta precisa estar pronta.</p>
+    <div class="win" id="win"></div>
+  </section>
+
+  <div class="grid2" style="grid-template-columns:minmax(0,1fr)">
+    <section class="card">
+      <h2>10 maiores contratos</h2>
+      <p class="hint">Ordenados por valor. A cor indica o setor.</p>
+      <div class="bars" id="top"></div>
+    </section>
+  </div>
+
+  <section class="card">
+    <h2>Todos os contratos</h2>
+    <p class="hint">Clique em Encerramento ou Valor para ordenar.</p>
+    <div class="tw"><table id="tbl"><thead><tr>
+      <th><button class="th" data-k="Data" aria-label="Ordenar por encerramento">Encerramento ↕</button></th>
+      <th>Setor</th><th>Empresa atual</th><th>Objeto</th>
+      <th style="text-align:right"><button class="th" data-k="Valor" aria-label="Ordenar por valor">Valor ↕</button></th>
+      <th>Janela</th></tr></thead><tbody></tbody></table></div>
+  </section>
+
+  <footer>Fonte: planilha Oportunidades_Petrobras_2027.xlsx, tratada em ETL (29 contratos, 4 setores, sem duplicidades). Valores nominais em reais.</footer>
+</div>
+<div id="tip" role="tooltip"></div>
+
+<script>
+const DATA = [{"Contrato":4600677288,"Setor":"Atmosfera Explosiva","Empresa":"UL DO BRASIL","Objeto":"SERVIÇOS DE AVALIAÇÃO DE EQUIPAMENTOS MECÂNICOS INSTALADOS EM ÁREAS CLASSIFICADAS DAS UNIDADES ESTACIONÁRIAS DE PRODUÇÃO DA BS","Valor":674000.0,"Data":"2027-01-03","MesNum":1,"Tri":"T1","Faixa":"Pequeno (< R$ 2 mi)","Janela":"1 · Imediata (até mar\/27)","Dias":18},{"Contrato":4600679287,"Setor":"Engenharia Elétrica","Empresa":"SUDAMIN BRASIL","Objeto":"SERVIÇOS DE SUPORTE À AUTOMAÇÃO INDUSTRIAL - PGN","Valor":9500000.0,"Data":"2027-02-01","MesNum":2,"Tri":"T1","Faixa":"Médio (R$ 2–10 mi)","Janela":"1 · Imediata (até mar\/27)","Dias":47},{"Contrato":4600679723,"Setor":"SMS","Empresa":"CAPCO BRASIL SERVIÇOS E CONSULTORIA","Objeto":"SERVIÇOS ESPECIALIZADOS EM SMS PARA A EXPLORAÇÃO.","Valor":18500000.0,"Data":"2027-02-15","MesNum":2,"Tri":"T1","Faixa":"Grande (≥ R$ 10 mi)","Janela":"1 · Imediata (até mar\/27)","Dias":61},{"Contrato":4600677706,"Setor":"Engenharia Contra Incêndio","Empresa":"INSIDE SOLUCOES DE COMBATE A","Objeto":"SERVIÇOS DE MANUTENÇÃO DO SISTEMA DE COMBATE A INCÊNDIO (NOTIFIER) DA UTE-TLG","Valor":424000.0,"Data":"2027-02-18","MesNum":2,"Tri":"T1","Faixa":"Pequeno (< R$ 2 mi)","Janela":"1 · Imediata (até mar\/27)","Dias":64},{"Contrato":4600678462,"Setor":"Engenharia Contra Incêndio","Empresa":"SEMAPI SERVICOS LTDA","Objeto":"SERV. REALIZ. TESTES DE DESEMPENHO DE BOMBAS DE COMBATE A INCÊNDIO DO SISTEMA DE COMBATE A INCÊNDIO NAS INST. INDUST. REFINO E GÁS N","Valor":4200000.0,"Data":"2027-04-15","MesNum":4,"Tri":"T2","Faixa":"Médio (R$ 2–10 mi)","Janela":"2 · Curto prazo (abr–jun)","Dias":120},{"Contrato":4600673717,"Setor":"Engenharia Contra Incêndio","Empresa":"EMARES","Objeto":"SERVIÇO DE MANUTENÇÃO, INSPEÇÃO, TESTES E RECARGA EM EXTINTORES PORTÁTEIS E SOBRE RODAS DE CO2 E EM EQUIPAMENTOS E SISTEMAS FIXOS DE","Valor":2300000.0,"Data":"2027-04-30","MesNum":4,"Tri":"T2","Faixa":"Médio (R$ 2–10 mi)","Janela":"2 · Curto prazo (abr–jun)","Dias":135},{"Contrato":4600678456,"Setor":"Engenharia Contra Incêndio","Empresa":"MACONTRIN","Objeto":"SERVIÇOS DE INSPEÇÃO, MANUTENÇÃO E RECARGA EM EQUIPAMENTOS DE COMBATE A INCÊNDIO, COM FORNECIMENTO DE PARTES E PEÇAS","Valor":977000.0,"Data":"2027-05-10","MesNum":5,"Tri":"T2","Faixa":"Pequeno (< R$ 2 mi)","Janela":"2 · Curto prazo (abr–jun)","Dias":145},{"Contrato":4600678501,"Setor":"Engenharia Contra Incêndio","Empresa":"MACONTRIN","Objeto":"SERVIÇOS DE INSPEÇÃO, MANUTENÇÃO E RECARGA EM EQUIPAMENTOS DE COMBATE A INCÊNDIO, COM FORNECIMENTO DE PARTES E PEÇAS","Valor":1600000.0,"Data":"2027-05-10","MesNum":5,"Tri":"T2","Faixa":"Pequeno (< R$ 2 mi)","Janela":"2 · Curto prazo (abr–jun)","Dias":145},{"Contrato":4600678484,"Setor":"Engenharia Contra Incêndio","Empresa":"C M COUTO SISTEMAS CONTRA INCENDIO","Objeto":"SERVIÇOS DE BRIGADA DE INCÊNDIO E DE ENGENHARIA DE SEGURANÇA EM REGULARIZAÇÃO DE PROJETOS.","Valor":81900000.0,"Data":"2027-05-16","MesNum":5,"Tri":"T2","Faixa":"Grande (≥ R$ 10 mi)","Janela":"2 · Curto prazo (abr–jun)","Dias":151},{"Contrato":4600678694,"Setor":"Engenharia Contra Incêndio","Empresa":"M.R - MANUTENÇÃO","Objeto":"SERVIÇOS DE INSPEÇÃO, TESTE, MANUTENÇÃO E APOIO OPERACIONAL EM EQUIPAMENTOS","Valor":2200000.0,"Data":"2027-05-16","MesNum":5,"Tri":"T2","Faixa":"Médio (R$ 2–10 mi)","Janela":"2 · Curto prazo (abr–jun)","Dias":151},{"Contrato":4600678666,"Setor":"Engenharia Contra Incêndio","Empresa":"MACONTRIN","Objeto":"INSPEÇÃO, MANUTENÇÃO E RECARGA EM EQUIPAMENTOS DE COMBATE A INCÊNDIO, COM FORNECIMENTO DE PARTES E PEÇAS UTGC_UTGSUL","Valor":3400000.0,"Data":"2027-05-31","MesNum":5,"Tri":"T2","Faixa":"Médio (R$ 2–10 mi)","Janela":"2 · Curto prazo (abr–jun)","Dias":166},{"Contrato":4600678671,"Setor":"Engenharia Contra Incêndio","Empresa":"MACONTRIN","Objeto":"INSPEÇÃO, MANUTENÇÃO E RECARGA EM EQUIPAMENTOS DE COMBATE A INCÊNDIO, COM FORNECIMENTO DE PARTES E PEÇAS UTGCA","Valor":2400000.0,"Data":"2027-05-31","MesNum":5,"Tri":"T2","Faixa":"Médio (R$ 2–10 mi)","Janela":"2 · Curto prazo (abr–jun)","Dias":166},{"Contrato":4600679109,"Setor":"Engenharia Contra Incêndio","Empresa":"IB EXTINTORES LTDA","Objeto":"INSPEÇÃO, MANUTENÇÃO E RECARGA EM EQUIPAMENTOS DE COMBATE A INCÊNDIO, COM FORNECIMENTO DE PARTES E PEÇAS UTGCAB","Valor":2100000.0,"Data":"2027-06-04","MesNum":6,"Tri":"T2","Faixa":"Médio (R$ 2–10 mi)","Janela":"2 · Curto prazo (abr–jun)","Dias":170},{"Contrato":4600678960,"Setor":"Engenharia Contra Incêndio","Empresa":"PANIZE","Objeto":"INSPEÇÃO, MANUTENÇÃO E RECARGA EM EQUIPAMENTOS DE COMBATE A INCÊNDIO, COM FORNECIMENTO DE PARTES E PEÇAS UTE-CAN","Valor":1100000.0,"Data":"2027-06-22","MesNum":6,"Tri":"T2","Faixa":"Pequeno (< R$ 2 mi)","Janela":"2 · Curto prazo (abr–jun)","Dias":188},{"Contrato":4600679571,"Setor":"SMS","Empresa":"APSEG APOIO A SEGURANÇA","Objeto":"SERVIÇOS DE SUPORTE A SMS DAS USINAS TERMELÉTRICAS DA REGIÃO NORDESTE DO BRASIL.","Valor":15700000.0,"Data":"2027-06-26","MesNum":6,"Tri":"T2","Faixa":"Grande (≥ R$ 10 mi)","Janela":"2 · Curto prazo (abr–jun)","Dias":192},{"Contrato":4600678883,"Setor":"SMS","Empresa":"EMTHOS ENGENHARIA","Objeto":"SERVIÇOS TÉCNICOS ESPECIALIZADOS PARA ASSESSORIA, CONSULTORIA E SUPORTE TÉCNICO","Valor":119300000.0,"Data":"2027-07-14","MesNum":7,"Tri":"T3","Faixa":"Grande (≥ R$ 10 mi)","Janela":"3 · Médio prazo (jul–set)","Dias":210},{"Contrato":4600679339,"Setor":"Engenharia Elétrica","Empresa":"M V S SOLUÇÕES","Objeto":"SERVIÇOS DE MONTAGEM, MANUTENÇÃO ELÉTRICA E INSTRUMENTAÇÃO","Valor":27600000.0,"Data":"2027-07-24","MesNum":7,"Tri":"T3","Faixa":"Grande (≥ R$ 10 mi)","Janela":"3 · Médio prazo (jul–set)","Dias":220},{"Contrato":4600679871,"Setor":"Engenharia Contra Incêndio","Empresa":"MARVIN","Objeto":"SERVIÇOS DE INSPEÇÃO, MANUTENÇÃO COM FORNECIMENTO DE PEÇAS DE REPOSIÇÃO E RECARGA EM EQUIPAMENTOS DE COMBATE A INCÊNDIO","Valor":1500000.0,"Data":"2027-09-07","MesNum":9,"Tri":"T3","Faixa":"Pequeno (< R$ 2 mi)","Janela":"3 · Médio prazo (jul–set)","Dias":265},{"Contrato":4600679872,"Setor":"Engenharia Contra Incêndio","Empresa":"MARVIN","Objeto":"SERVIÇOS DE INSPEÇÃO, MANUTENÇÃO COM FORNECIMENTO DE PEÇAS DE REPOSIÇÃO E RECARGA EM EQUIPAMENTOS DE COMBATE A INCÊNDIO","Valor":1900000.0,"Data":"2027-09-07","MesNum":9,"Tri":"T3","Faixa":"Pequeno (< R$ 2 mi)","Janela":"3 · Médio prazo (jul–set)","Dias":265},{"Contrato":4600677300,"Setor":"SMS","Empresa":"CTA - ENGENHARIA AMBIENTAL","Objeto":"SERVIÇOS DE BRIGADA PARA PREVENÇÃO E CONTROLE DE EMERGÊNCIAS COM TREINAMENTO DE BRIGADA DE INCÊNDIO","Valor":12100000.0,"Data":"2027-09-18","MesNum":9,"Tri":"T3","Faixa":"Grande (≥ R$ 10 mi)","Janela":"3 · Médio prazo (jul–set)","Dias":276},{"Contrato":4600685298,"Setor":"SMS","Empresa":"TOUGH SERVICE EXTINTORES","Objeto":"SERVIÇOS DE GESTÃO DE SEGURANÇA E SAÚDE OCUPACIONAL","Valor":9300000.0,"Data":"2027-09-23","MesNum":9,"Tri":"T3","Faixa":"Médio (R$ 2–10 mi)","Janela":"3 · Médio prazo (jul–set)","Dias":281},{"Contrato":4600680315,"Setor":"Engenharia Contra Incêndio","Empresa":"E.A.J.L EQUIPAMENTOS","Objeto":"SERVIÇOS DE INSPEÇÃO, MANUTENÇÃO E APOIO OPERACIONAL EM INSTALAÇÕES, SISTEMAS E EQUIPAMENTOS SEGURANÇA INDUSTRIAL FORNECIMENTO PEÇA","Valor":9400000.0,"Data":"2027-10-10","MesNum":10,"Tri":"T4","Faixa":"Médio (R$ 2–10 mi)","Janela":"4 · Planejar (out–dez)","Dias":298},{"Contrato":4600680412,"Setor":"Engenharia Contra Incêndio","Empresa":"EXTINTEC - EXTINTORES LTDA - ME","Objeto":"INSPEÇÃO, MANUTENÇÃO E RECARGA EM EQUIPAMENTOS DE COMBATE A INCÊNDIO, COM FORNECIMENTO DE PARTES E PEÇAS","Valor":900000.0,"Data":"2027-10-19","MesNum":10,"Tri":"T4","Faixa":"Pequeno (< R$ 2 mi)","Janela":"4 · Planejar (out–dez)","Dias":307},{"Contrato":4600676542,"Setor":"Atmosfera Explosiva","Empresa":"INFRARED","Objeto":"SERVIÇOS TÉCNICOS ESPECIALIZADOS DE MANUTENÇÃO PREDITIVA EM EQUIPAMENTOS MECÂNICOS E ELÉTRICOS","Valor":870000.0,"Data":"2027-11-04","MesNum":11,"Tri":"T4","Faixa":"Pequeno (< R$ 2 mi)","Janela":"4 · Planejar (out–dez)","Dias":323},{"Contrato":4600676122,"Setor":"Engenharia Contra Incêndio","Empresa":"M FIRE MATERIAIS DE INCENDIO","Objeto":"SERVIÇOS DE MANUTENÇÃO PREVENTIVA E CORRETIVA DOS SISTEMAS FIXOS DE COMBATE INCÊNDIO","Valor":24000000.0,"Data":"2027-11-08","MesNum":11,"Tri":"T4","Faixa":"Grande (≥ R$ 10 mi)","Janela":"4 · Planejar (out–dez)","Dias":327},{"Contrato":4600680807,"Setor":"Atmosfera Explosiva","Empresa":"M&I ELETRIC","Objeto":"SERVIÇOS DE INSPEÇÃO DOS EQUIPAMENTOS, SISTEMAS E INSTALAÇÕES ELÉTRICAS EX PRESENTES EM ÁREAS CLASSIFICADAS.","Valor":4200000.0,"Data":"2027-11-24","MesNum":11,"Tri":"T4","Faixa":"Médio (R$ 2–10 mi)","Janela":"4 · Planejar (out–dez)","Dias":343},{"Contrato":4600680545,"Setor":"Engenharia Contra Incêndio","Empresa":"EXOLTECH SERVIÇOS","Objeto":"SERVIÇOS TÉCNICOS ESPECIALIZADOS DE OPERAÇÃO E MANUTENÇÃO DO SISTEMA DE COMBATE A INCÊNDIO","Valor":37300000.0,"Data":"2027-11-24","MesNum":11,"Tri":"T4","Faixa":"Grande (≥ R$ 10 mi)","Janela":"4 · Planejar (out–dez)","Dias":343},{"Contrato":4600676827,"Setor":"Engenharia Contra Incêndio","Empresa":"PANIZE","Objeto":"SERVIÇOS DE MANUTENÇÃO DE EXTINTORES, MANGUEIRAS, SISTEMAS FIXOS DE COMBATE A INCÊNDIO E CHUVEIROS LAVA-OLHOS PORTÁTEIS E LAVA-OLHOS","Valor":3600000.0,"Data":"2027-12-25","MesNum":12,"Tri":"T4","Faixa":"Médio (R$ 2–10 mi)","Janela":"4 · Planejar (out–dez)","Dias":374},{"Contrato":4600681462,"Setor":"Engenharia Contra Incêndio","Empresa":"CGA EQUIPAMENTOS","Objeto":"GESTÃO, INFRAESTRUTURA, MANUTENÇÃO DE EQUIPAMENTOS EXTINTORES DE INCÊNDIO","Valor":3300000.0,"Data":"2027-12-27","MesNum":12,"Tri":"T4","Faixa":"Médio (R$ 2–10 mi)","Janela":"4 · Planejar (out–dez)","Dias":376}];
+const SECT = ['Engenharia Contra Incêndio','SMS','Engenharia Elétrica','Atmosfera Explosiva'];
+const COL = {}; SECT.forEach((s,i)=>COL[s]=`var(--s${i+1})`);
+const MES = ['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'];
+const active = new Set(SECT);
+let sortK='Data', sortD=1;
+const $ = id => document.getElementById(id);
+const fmt = v => v>=1e6 ? 'R$ '+(v/1e6).toLocaleString('pt-BR',{minimumFractionDigits:1,maximumFractionDigits:1})+' mi'
+                         : 'R$ '+Math.round(v/1e3).toLocaleString('pt-BR')+' mil';
+const brl = v => 'R$ '+v.toLocaleString('pt-BR');
+const dt = s => s.split('-').reverse().join('/');
+const sum = a => a.reduce((x,r)=>x+r.Valor,0);
+const esc = s => String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const tip = $('tip');
+function showTip(e,html){tip.innerHTML=html;tip.style.opacity=1;const w=tip.offsetWidth;
+  tip.style.left=Math.min(innerWidth-w-8,e.clientX+14)+'px';tip.style.top=(e.clientY+14)+'px';}
+function hideTip(){tip.style.opacity=0}
+
+function chips(){
+  $('chips').innerHTML = SECT.map(s=>`<button class="chip" style="--c:${COL[s]}" aria-pressed="${active.has(s)}" data-s="${s}"><i></i>${s}</button>`).join('');
+  $('chips').querySelectorAll('button').forEach(b=>b.onclick=()=>{
+    const s=b.dataset.s;
+    if(active.has(s)){ if(active.size>1) active.delete(s);} else active.add(s);
+    render();
+  });
+}
+
+function render(){
+  chips();
+  const rows = DATA.filter(r=>active.has(r.Setor));
+  const total = sum(rows);
+  // KPIs
+  const bySec = SECT.map(s=>({s,v:sum(rows.filter(r=>r.Setor===s)),n:rows.filter(r=>r.Setor===s).length})).sort((a,b)=>b.v-a.v);
+  const lead = bySec[0];
+  const big = rows.slice().sort((a,b)=>b.Valor-a.Valor)[0];
+  const imm = rows.filter(r=>r.Tri==='T1');
+  $('kpis').innerHTML = `
+    <div class="kpi hi"><div class="eyebrow">Valor total previsto</div><div class="v">${fmt(total)}</div><div class="n">${rows.length} contratos encerrando em 2027</div></div>
+    <div class="kpi"><div class="eyebrow">Setor de maior valor</div><div class="v" style="font-size:19px;line-height:1.2;padding-top:5px">${esc(lead.s)}</div><div class="n">${fmt(lead.v)} · ${(lead.v/total*100).toFixed(1).replace('.',',')}% do total</div></div>
+    <div class="kpi"><div class="eyebrow">Maior contrato</div><div class="v">${fmt(big.Valor)}</div><div class="n">${esc(big.Empresa)}</div></div>
+    <div class="kpi"><div class="eyebrow">Ticket médio</div><div class="v">${fmt(total/rows.length)}</div><div class="n">mediana ${fmt(median(rows.map(r=>r.Valor)))}</div></div>
+    <div class="kpi"><div class="eyebrow">Encerram até mar/27</div><div class="v">${imm.length} contratos</div><div class="n">${fmt(sum(imm))} · ação imediata</div></div>`;
+  insights(rows,total);
+  // setores
+  const maxV = Math.max(...SECT.map(s=>sum(DATA.filter(r=>r.Setor===s))));
+  $('sectors').innerHTML = SECT.map(s=>({s,all:DATA.filter(r=>r.Setor===s)})).sort((a,b)=>sum(b.all)-sum(a.all)).map(({s,all})=>{
+    const v=sum(all), on=active.has(s);
+    return `<div class="bar-row ${on?'':'off'}" style="--c:${COL[s]};--f:${s==='Atmosfera Explosiva'?'var(--grad-gray)':COL[s]}">
+      <div class="bar-top"><b>${esc(s)}</b><span>${fmt(v)} · ${all.length} contr. · ${(v/sum(DATA)*100).toFixed(1).replace('.',',')}%</span></div>
+      <div class="track"><div class="fill" style="width:${v/maxV*100}%"></div></div></div>`}).join('');
+  months(rows);
+  // janelas
+  const J=[['T1','Imediata','até mar/27'],['T2','Curto prazo','abr a jun'],['T3','Médio prazo','jul a set'],['T4','Planejar','out a dez']];
+  $('win').innerHTML = J.map(([t,n,p])=>{const r=rows.filter(x=>x.Tri===t);
+    return `<div class="w ${t==='T1'?'now':''}"><div class="tag">${n} · ${p}</div><div class="v">${fmt(sum(r))}</div><div class="d">${r.length} contratos${r.length?' · maior: '+fmt(Math.max(...r.map(x=>x.Valor))):''}</div></div>`}).join('');
+  // top 10
+  const top = rows.slice().sort((a,b)=>b.Valor-a.Valor).slice(0,10), tm=top[0].Valor;
+  $('top').innerHTML = top.map((r,i)=>`<div class="top-row" style="--c:${COL[r.Setor]}">
+    <span class="rk">${i+1}</span><div class="nm"><div title="${esc(r.Objeto)}">${esc(r.Empresa)} <span style="color:var(--muted);font-weight:400">· ${esc(r.Setor)} · ${dt(r.Data)}</span></div>
+    <div class="track"><div class="fill" style="width:${r.Valor/tm*100}%"></div></div></div><span class="vl">${fmt(r.Valor)}</span></div>`).join('');
+  table(rows);
+}
+function median(a){a=a.slice().sort((x,y)=>x-y);const m=a.length>>1;return a.length%2?a[m]:(a[m-1]+a[m])/2}
+
+function insights(rows,total){
+  const s=rows.slice().sort((a,b)=>b.Valor-a.Valor);
+  const t3=s.slice(0,3), share=sum(t3)/total*100;
+  const pm=MES.map((m,i)=>({m,i,rs:rows.filter(r=>r.MesNum===i+1)})).map(x=>({...x,v:sum(x.rs)})).sort((a,b)=>b.v-a.v)[0];
+  const cnt={};rows.forEach(r=>{(cnt[r.Empresa]??=[]).push(r)});
+  const rep=Object.entries(cnt).sort((a,b)=>b[1].length-a[1].length)[0];
+  const imm=rows.filter(r=>r.Tri==='T1');
+  const items=[
+   `<b>Concentração:</b> os 3 maiores contratos somam ${fmt(sum(t3))}, ${share.toFixed(0)}% do valor filtrado (${t3.map(r=>esc(r.Empresa)).join('; ')}).`,
+   `<b>Mês de pico:</b> ${pm.m}/27 reúne ${fmt(pm.v)} em ${pm.rs.length} contrato(s), ${(pm.v/total*100).toFixed(0)}% do total.`,
+   `<b>Prioridade imediata:</b> ${imm.length} contrato(s) encerram até março, somando ${fmt(sum(imm))}. A proposta precisa ser preparada agora.`,
+   rep[1].length>1?`<b>Concorrente recorrente:</b> ${esc(rep[0])} detém ${rep[1].length} contratos (${fmt(sum(rep[1]))}).`:`<b>Concorrência:</b> cada contrato tem uma empresa diferente, sem incumbente recorrente.`
+  ];
+  $('ins').innerHTML=items.map(x=>`<li>${x}</li>`).join('');
+}
+
+function months(rows){
+  const W=640,H=300,L=44,R=8,T=22,B=28, pw=W-L-R, ph=H-T-B;
+  const tot=MES.map((_,i)=>sum(rows.filter(r=>r.MesNum===i+1)));
+  const mx=Math.max(...tot), step=[1,2,5,10,20,25,50,100].find(s=>mx/1e6/s<=5)||200, ymax=Math.ceil(mx/1e6/step)*step;
+  const y=v=>T+ph-(v/1e6)/ymax*ph, bw=pw/12*0.62;
+  let g='';
+  for(let t=0;t<=ymax;t+=step){g+=`<line x1="${L}" x2="${W-R}" y1="${y(t*1e6)}" y2="${y(t*1e6)}" stroke="var(--line)" stroke-width="1"/><text x="${L-6}" y="${y(t*1e6)+4}" text-anchor="end">${t}</text>`}
+  MES.forEach((m,i)=>{
+    const cx=L+pw/12*(i+.5), x=cx-bw/2; let acc=0;
+    SECT.forEach(s=>{
+      const rs=rows.filter(r=>r.MesNum===i+1&&r.Setor===s), v=sum(rs); if(!v) return;
+      const y0=y(acc), y1=y(acc+v), h=Math.max(y0-y1-2,2);
+      g+=`<rect x="${x}" y="${y1+2}" width="${bw}" height="${h}" rx="3" fill="${COL[s]}" data-m="${i}" data-s="${s}" class="seg"/>`; acc+=v;});
+    g+=`<text x="${cx}" y="${H-10}" text-anchor="middle">${m}</text>`;
+    if(tot[i]>=mx*0.25) g+=`<text class="tot" x="${cx}" y="${y(tot[i])-5}" text-anchor="middle">${(tot[i]/1e6).toFixed(1).replace('.',',')}</text>`;
+    g+=`<rect x="${cx-pw/24}" y="${T}" width="${pw/12}" height="${ph}" fill="transparent" data-m="${i}" class="hit"/>`;
+  });
+  const el=$('months'); el.innerHTML=g;
+  el.querySelectorAll('.hit').forEach(h=>{
+    const i=+h.dataset.m;
+    h.onmousemove=e=>{const rs=rows.filter(r=>r.MesNum===i+1);
+      showTip(e,`<b>${MES[i]}/2027 · ${fmt(tot[i])}</b>`+(rs.length?'<br>'+rs.sort((a,b)=>b.Valor-a.Valor).map(r=>`${esc(r.Empresa)}: ${fmt(r.Valor)}`).join('<br>'):'<br>Nenhum encerramento'))};
+    h.onmouseleave=hideTip;
+  });
+}
+
+function table(rows){
+  const r=rows.slice().sort((a,b)=>(a[sortK]>b[sortK]?1:a[sortK]<b[sortK]?-1:0)*sortD);
+  document.querySelector('#tbl tbody').innerHTML=r.map(x=>`<tr>
+    <td style="white-space:nowrap">${dt(x.Data)}</td>
+    <td style="white-space:nowrap"><span class="dot" style="--c:${COL[x.Setor]}"></span>${esc(x.Setor)}</td>
+    <td><b style="font-weight:500">${esc(x.Empresa)}</b><div style="color:var(--muted);font-size:12px">${x.Contrato}</div></td>
+    <td class="obj">${esc(x.Objeto)}</td><td class="num">${brl(x.Valor)}</td>
+    <td><span class="pill ${x.Tri==='T1'?'p1':''}">${esc(x.Janela.split(' · ')[1].split(' (')[0])}</span></td></tr>`).join('');
+}
+document.querySelectorAll('.th').forEach(b=>b.onclick=()=>{const k=b.dataset.k; sortD=(sortK===k)?-sortD:1; sortK=k; render();});
+render();
+</script>
+
+</body></html>
